@@ -1,0 +1,24 @@
+# Виртуальное окружение
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Flask / локальные файлы
+instance/
+.webassets-cache
+.env
+*.db
+
+# IDE
+.vscode/
+.idea/
+
+# Система
+.DS_Store
+Thumbs.db

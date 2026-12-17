@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Мой сайт{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- НАВИГАЦИОННОЕ МЕНЮ -->
+<nav class="navbar">
+    <div class="container">
+        <a href="{% url 'main:index' %}" class="brand">MySite</a>
+        <ul class="menu">
+            <!-- Тег url ищет имя маршрута из urls.py -->
+            <li><a href="{% url 'main:index' %}" class="{% if request.path == '/' %}active{% endif %}">Главная</a></li>
+            <li><a href="{% url 'main:about' %}" class="{% if '/about/' in request.path %}active{% endif %}">О нас</a></li>
+            <li><a href="{% url 'main:contacts' %}" class="{% if '/contacts/' in request.path %}active{% endif %}">Контакты</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- БЛОК ДЛЯ КОНТЕНТА СТРАНИЦ -->
+<main class="content">
+    {% block content %}
+    {% endblock %}
+</main>
+
+</body>
+</html>

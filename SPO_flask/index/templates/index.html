@@ -1,0 +1,43 @@
+<h1>Список клиентов</h1>
+
+{% for client in clients %}
+    <h2 style="color: blue;">Клиент №{{ forloop.counter }}</h2>
+
+    <p>
+        <strong>Фамилия:</strong>
+        {% if client.get_age >= 18 %}
+            <span style="color: green;">{{ client.last_name }}</span>
+        {% else %}
+            <span style="color: red;">{{ client.last_name }}</span>
+        {% endif %}
+    </p>
+
+    <p>
+        <strong>Имя:</strong>
+        {% if client.get_age >= 18 %}
+            <span style="color: green;">{{ client.first_name }}</span>
+        {% else %}
+            <span style="color: red;">{{ client.first_name }}</span>
+        {% endif %}
+    </p>
+
+    <p>
+        <strong>Отчество:</strong>
+        {% if client.get_age >= 18 %}
+            <span style="color: green;">{{ client.middle_name }}</span>
+        {% else %}
+            <span style="color: red;">{{ client.middle_name }}</span>
+        {% endif %}
+    </p>
+
+    <p>
+        <strong>Дата рождения:</strong>
+        {% if client.get_age >= 18 %}
+            <span style="color: green;">{{ client.birth_date|date:"d.m.Y" }}</span>
+        {% else %}
+            <span style="color: red;">{{ client.birth_date|date:"d.m.Y" }}</span>
+        {% endif %}
+    </p>
+{% empty %}
+    <p>Клиентов пока нет</p>
+{% endfor %}
