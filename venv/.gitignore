@@ -1,0 +1,24 @@
+# Виртуальное окружение
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# База данных
+db.sqlite3
+*.sqlite3
+
+# Окружение и секреты
+.env
+*.env
+
+# VS Code и другие
+.vscode/
+.idea/
+*.log
